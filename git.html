@@ -3,11 +3,214 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Git Class Info</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --card-soft: #334155;
+            --accent: #38bdf8;
+            --text: #f8fafc;
+            --muted: #cbd5e1;
+            --border: rgba(148, 163, 184, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, sans-serif;
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 35%),
+                        radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.18), transparent 28%),
+                        var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .container {
+            width: min(100%, 980px);
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 24px;
+        }
+
+        .panel {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
+        }
+
+        .hero {
+            margin: 0 0 24px;
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.05;
+        }
+
+        .hero p {
+            margin: 0;
+            color: var(--muted);
+            max-width: 38rem;
+            line-height: 1.75;
+        }
+
+        .info-card {
+            display: grid;
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .card h2 {
+            margin: 0 0 10px;
+            font-size: 1.1rem;
+            color: #f8fafc;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        form {
+            display: grid;
+            gap: 18px;
+        }
+
+        label {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            background: #0f172a;
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus {
+            border-color: rgba(56, 189, 248, 0.9);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+        }
+
+        button {
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+            color: #0f172a;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.05);
+        }
+
+        .stats {
+            display: grid;
+            gap: 16px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        .stat-item strong {
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .stat-item span {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 780px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-    <div>
-        <h1>git</h1>
+    <div class="container">
+        <section class="panel">
+            <div class="hero">
+                <h1>Git class info</h1>
+                <p>Use this dashboard to quickly review common Git workflow concepts, commands, and class notes. The form can also be used to save your name and password securely for the session.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="card">
+                    <h2>Git basics</h2>
+                    <p>Git is a distributed version control system. Learn how to initialize repositories, stage changes, commit snapshots, and push updates to remote servers like GitHub.</p>
+                </div>
+                <div class="card">
+                    <h2>Common commands</h2>
+                    <p>Remember the essentials: <strong>git init</strong>, <strong>git clone</strong>, <strong>git add</strong>, <strong>git commit</strong>, <strong>git push</strong>, and <strong>git pull</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <form>
+                <label for="username">User name</label>
+                <input id="username" type="text" placeholder="Enter your user name">
+
+                <label for="password">Password</label>
+                <input id="password" type="password" placeholder="Enter your password">
+
+                <button type="submit">Submit</button>
+            </form>
+
+            <div class="stats" style="margin-top: 24px;">
+                <div class="stat-item">
+                    <strong>Branch:</strong>
+                    <span>main</span>
+                </div>
+                <div class="stat-item">
+                    <strong>Last commit:</strong>
+                    <span>Today</span>
+                </div>
+                <div class="stat-item">
+                    <strong>Remote:</strong>
+                    <span>origin</span>
+                </div>
+            </div>
+        </section>
     </div>
 </body>
 </html>
